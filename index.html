@@ -1,473 +1,882 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>窩的家 × Joan — 2 個月把窩的家做成會自己跑的公司</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="assets/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不會寫程式的老闆，怎麼讓公司自己跑：窩的家 AI 系統地圖</title>
+<meta name="description" content="窩的家怎麼用兩台電腦、一套筆記軟體、兩顆 AI 大腦，把公司裡重複的事交給機器。2026 年 09 月 17 日快照。">
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --bg-alt:#ece7dc;
+    --ink:#1f1b16;
+    --ink-soft:#5b5348;
+    --line:#d9d0bf;
+    --card:#fffdf9;
+    --accent:#1f5c4c;
+    --accent-soft:#e4ede9;
+    --accent-ink:#123a30;
+    --warn:#a24a2b;
+    --radius:12px;
+    --maxw:960px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161511;
+      --bg-alt:#1e1c17;
+      --ink:#eee8db;
+      --ink-soft:#b8ae9b;
+      --line:#3a362c;
+      --card:#1c1a15;
+      --accent:#6bc9a8;
+      --accent-soft:#20302a;
+      --accent-ink:#a9e6cd;
+      --warn:#e0916c;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+  a{color:var(--accent-ink);}
+
+  /* ---------- 頁首 ---------- */
+  header.hero{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%);
+  }
+  .kicker{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  h1{
+    font-size:clamp(26px,5.4vw,40px);
+    line-height:1.28;
+    margin:0 0 18px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:64ch;
+    margin:0 0 20px;
+  }
+  .asof-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    color:var(--accent-ink);
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+  }
+
+  /* ---------- 區塊通則 ---------- */
+  section{
+    padding:44px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-size:clamp(20px,3.6vw,26px);
+    margin:0 0 8px;
+    font-weight:700;
+    letter-spacing:-0.005em;
+  }
+  .section-lede{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:0 0 28px;
+    max-width:68ch;
+  }
+
+  /* ---------- 總圖：四層卡 ---------- */
+  .layer{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--card);
+    padding:20px;
+    margin-bottom:16px;
+  }
+  .layer-title{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .layer-num{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .layer-name{
+    font-size:17px;
+    font-weight:700;
+  }
+  .layer.spotlight{
+    border:2px solid var(--accent);
+    background:var(--accent-soft);
+  }
+  .row-table{width:100%;max-width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed;}
+  .row-table th{
+    text-align:left;
+    font-weight:600;
+    color:var(--ink-soft);
+    padding:6px 10px 6px 0;
+    font-size:13px;
+    border-bottom:1px solid var(--line);
+  }
+  .row-table td{
+    padding:10px 10px 10px 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    word-break:break-word;
+    overflow-wrap:break-word;
+  }
+  .row-table tr:last-child td{border-bottom:none;}
+  .row-table td.who{color:var(--ink-soft);white-space:nowrap;}
+  .row-table td.name{font-weight:600;}
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    color:var(--accent-ink);
+    background:var(--accent-soft);
+    border-radius:6px;
+    padding:2px 8px;
+    margin-left:6px;
+  }
+  .note-inline{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+
+  /* SVG 總圖容器 */
+  .diagram{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .diagram-wrap{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--card);
+    padding:16px;
+    margin-bottom:16px;
+    overflow-x:auto;
+  }
+
+  /* ---------- 兩台機器 ---------- */
+  .machines{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  @media(min-width:640px){
+    .machines{grid-template-columns:1fr 1fr;}
+  }
+  .machine-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--card);
+    padding:20px;
+  }
+  .machine-card h3{
+    margin:0 0 8px;
+    font-size:17px;
+  }
+  .machine-card p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:14.5px;
+  }
+  .link-list{
+    margin:20px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .link-list li{
+    display:flex;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .link-list li:last-child{border-bottom:none;}
+  .link-num{
+    font-weight:700;
+    color:var(--accent-ink);
+    flex-shrink:0;
+    width:22px;
+  }
+  .link-body b{display:block;margin-bottom:2px;}
+  .link-body span{color:var(--ink-soft);font-size:14px;}
+
+  /* ---------- Telegram 三分區 ---------- */
+  .tg-groups{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  @media(min-width:760px){
+    .tg-groups{grid-template-columns:1fr 1fr 1fr;}
+  }
+  .tg-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--card);
+    padding:18px;
+  }
+  .tg-card h3{
+    font-size:15.5px;
+    margin:0 0 4px;
+  }
+  .tg-card .tg-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .tg-item{
+    padding:10px 0;
+    border-top:1px solid var(--line);
+  }
+  .tg-item:first-of-type{border-top:none;}
+  .tg-item b{display:block;font-size:14px;}
+  .tg-item span{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .principles{
+    margin:24px 0 0;
+    padding:0;
+    list-style:none;
+    counter-reset:principle;
+  }
+  .principles li{
+    counter-increment:principle;
+    padding:14px 0 14px 34px;
+    position:relative;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .principles li:first-child{border-top:none;}
+  .principles li::before{
+    content:counter(principle);
+    position:absolute;
+    left:0;
+    top:14px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .principles b{color:var(--ink);}
+
+  /* ---------- 公司的一天 ---------- */
+  .timeline{
+    position:relative;
+    margin-left:8px;
+    padding-left:26px;
+    border-left:2px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:26px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-32px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--bg);
+    box-shadow:0 0 0 2px var(--accent);
+  }
+  .tl-time{
+    font-weight:700;
+    font-size:14.5px;
+    color:var(--accent-ink);
+    margin-bottom:4px;
+  }
+  .tl-text{font-size:15px;}
+  .tl-text .note-new{
+    color:var(--warn);
+    font-size:13px;
+  }
+
+  /* ---------- 數字卡 ---------- */
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  @media(min-width:640px){
+    .stat-grid{grid-template-columns:repeat(4,1fr);}
+  }
+  .stat-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--card);
+    padding:18px 14px;
+    text-align:left;
+  }
+  .stat-num{
+    font-size:clamp(26px,6vw,34px);
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    line-height:1.1;
+    color:var(--accent-ink);
+  }
+  .stat-name{
+    font-size:14px;
+    font-weight:600;
+    margin-top:4px;
+  }
+  .stat-src{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+
+  /* ---------- 名詞表 ---------- */
+  .glossary{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+  }
+  .glossary th{
+    text-align:left;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding:8px 12px 8px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .glossary td{
+    padding:12px 12px 12px 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .glossary tr:last-child td{border-bottom:none;}
+  .glossary td.term{
+    font-weight:700;
+    white-space:nowrap;
+    width:1%;
+  }
+
+  /* ---------- 頁尾 ---------- */
+  footer{
+    padding:36px 0 56px;
+    color:var(--ink-soft);
+    font-size:13.5px;
+  }
+  footer p{margin:0 0 8px;}
+  footer .sig{
+    color:var(--ink);
+    font-weight:600;
+    margin-top:16px;
+  }
+
+  @media print{
+    body{background:#fff;color:#000;}
+    section{break-inside:avoid;border-bottom:1px solid #ccc;}
+    .diagram-wrap{border:1px solid #999;}
+  }
+</style>
 </head>
 <body>
 
-  <!-- ======================================================
-       Onboarding Banner — 訪客 5 分鐘路徑引導
-       ====================================================== -->
-  <div class="onboarding-banner" id="onboarding-banner">
-    <div class="onboarding-content">
-      <strong>第一次看？建議 5 分鐘路徑：</strong>
-      <ol>
-        <li>看 Hero 數字 — Joan 蓋了多少（30 秒）</li>
-        <li>滑到 6 業務面 grid — 認識覆蓋哪些工作（1 分鐘）</li>
-        <li>看生態地圖 — 18 系統怎麼串起來（1 分鐘）</li>
-        <li>滑到核心 Infra — Doctor 自動修 + 5 員工（2 分鐘）</li>
-        <li>看時間軸 footer — 67 天從 0 到 19 對外頁（30 秒）</li>
-      </ol>
-      <button class="onboarding-dismiss" id="onboarding-dismiss" aria-label="關閉">✕ 我懂了</button>
-    </div>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">窩的家 · 系統地圖</p>
+    <h1>不會寫程式的老闆，怎麼讓公司自己跑。</h1>
+    <p class="lede">
+      窩的家是一間房仲公司。瓊安不是工程師，但從 2026 年 3 月起，
+      她用兩台電腦、一套筆記軟體、兩顆 AI 大腦，
+      把公司裡重複的事一件一件交給機器。這一頁是整套東西的地圖。
+    </p>
+    <span class="asof-badge">本頁數字截至 2026-09-17 實測，沒有來源的數字不寫</span>
   </div>
+</header>
 
-  <!-- ======================================================
-       Section 1: Hero — 敘事開場
-       ====================================================== -->
-  <section id="hero">
-    <div class="hero">
-      <div class="kicker">窩的家集團 × Joan</div>
-      <h1>2 個月,<br/>把窩的家做成「會自己跑」的公司。</h1>
-      <p class="lead">
-        18 個自動化系統 production · 覆蓋 6 大業務面<br/>
-        5 隻 AI 員工 24/7 值班 · 13 條規則自動把關 · 19 個對外服務頁
-      </p>
-      <div class="hero-stats">
-        <span><strong>18</strong> 系統</span>
-        <span><strong>6</strong> 業務面</span>
-        <span><strong>5</strong> AI 員工</span>
-        <span><strong>13</strong> 守衛</span>
-        <span><strong>19</strong> 對外頁</span>
-      </div>
-      <div class="hero-status" id="hero-status">
-        <span class="dot dot-green"></span>所有系統現在線上 · 最後同步 <span id="last-sync">--</span>
-      </div>
-      <a href="#business-grid" class="cta-primary">看 Joan 蓋了什麼 ↓</a>
+<main class="wrap">
+
+  <!-- 區 2：一張總圖，四層 -->
+  <section id="map" aria-labelledby="map-h">
+    <h2 id="map-h">一張總圖，四層</h2>
+    <p class="section-lede">從上到下：訊息從哪裡進來、誰接手處理、背後是哪顆大腦、東西最後存在哪裡。</p>
+
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 0 860 640" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="diagram-title">窩的家 AI 系統四層架構圖</title>
+        <desc id="diagram-desc">由上到下四層：入口（Telegram、LINE、網頁表單）、AI 員工、兩顆大腦（Claude Code 與 Hermes Agent）、記憶與資料（Obsidian 為主腦，兩台電腦同步，另有 Ragic、網頁託管、Google Sheet）。</desc>
+
+        <!-- 第一層 入口 -->
+        <g>
+          <rect x="20" y="16" width="820" height="84" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <text x="40" y="42" font-size="13" fill="var(--ink-soft)">第一層　入口，訊息從哪進來</text>
+          <g font-size="13.5" fill="var(--ink)">
+            <rect x="40" y="54" width="240" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="55" y="76">Telegram（瓊安主控台）</text>
+            <rect x="300" y="54" width="240" height="34" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="315" y="76">LINE（同仁、廠商）</text>
+            <rect x="560" y="54" width="260" height="34" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="575" y="76">網頁表單（房客、應徵者）</text>
+          </g>
+        </g>
+
+        <!-- 連接線 1→2 -->
+        <line x1="430" y1="100" x2="430" y2="122" stroke="var(--line)" stroke-width="2"/>
+
+        <!-- 第二層 AI 員工 -->
+        <g>
+          <rect x="20" y="122" width="820" height="150" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <text x="40" y="148" font-size="13" fill="var(--ink-soft)">第二層　AI 員工，誰接手處理</text>
+          <g font-size="12.5" fill="var(--ink)">
+            <rect x="40" y="160" width="122" height="46" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="53" y="180">小特助</text>
+            <text x="53" y="196" font-size="10.5" fill="var(--ink-soft)">主力助理</text>
+
+            <rect x="172" y="160" width="122" height="46" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="185" y="180">秘書</text>
+            <text x="185" y="196" font-size="10.5" fill="var(--ink-soft)">行程提醒</text>
+
+            <rect x="304" y="160" width="122" height="46" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="317" y="176">系統醫生</text>
+            <text x="317" y="190" font-size="10.5" fill="var(--ink-soft)">Telegram 版</text>
+            <text x="317" y="202" font-size="10.5" fill="var(--ink-soft)">壞了自己修</text>
+
+            <rect x="436" y="160" width="122" height="46" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="449" y="176">系統醫生</text>
+            <text x="449" y="190" font-size="10.5" fill="var(--ink-soft)">LINE 版</text>
+            <text x="449" y="202" font-size="10.5" fill="var(--ink-soft)">同仁回報接手</text>
+
+            <rect x="568" y="160" width="122" height="46" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="581" y="176">採購請款</text>
+            <text x="581" y="190" font-size="10.5" fill="var(--ink-soft)">讀報價單</text>
+            <text x="581" y="202" font-size="10.5" fill="var(--ink-soft)">建採購單</text>
+
+            <rect x="700" y="160" width="120" height="46" rx="8" fill="var(--bg-alt)" stroke="var(--warn)" stroke-dasharray="3 3"/>
+            <text x="713" y="180">查帳助手</text>
+            <text x="713" y="196" font-size="10.5" fill="var(--warn)">純程式，不是 AI</text>
+          </g>
+          <text x="40" y="238" font-size="12.5" fill="var(--ink-soft)">查帳助手是純程式，不是 AI：輸入固定、答案固定，不需要 AI 判斷，所以不用 AI。</text>
+        </g>
+
+        <!-- 連接線 2→3 -->
+        <line x1="430" y1="272" x2="430" y2="294" stroke="var(--line)" stroke-width="2"/>
+
+        <!-- 第三層 兩顆大腦 -->
+        <g>
+          <rect x="20" y="294" width="820" height="150" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="40" y="320" font-size="13" fill="var(--accent-ink)">第三層　大腦，兩顆</text>
+          <g font-size="13" fill="var(--ink)">
+            <rect x="40" y="332" width="380" height="94" rx="8" fill="var(--card)" stroke="var(--accent)"/>
+            <text x="56" y="354" font-weight="700">Claude Code</text>
+            <text x="56" y="370" font-size="11.5" fill="var(--ink-soft)">Anthropic 的 AI 工程助理，Anthropic 訂閱不按次計費</text>
+            <text x="56" y="388" font-size="11.5" fill="var(--ink-soft)">工作守則、守衛、技能、分身都掛在這顆</text>
+            <text x="56" y="406" font-size="11.5" fill="var(--ink-soft)">上面所有 AI 員工，背後都是它</text>
+
+            <rect x="440" y="332" width="380" height="94" rx="8" fill="var(--card)" stroke="var(--accent)"/>
+            <text x="456" y="354" font-weight="700">Hermes Agent</text>
+            <text x="456" y="370" font-size="11.5" fill="var(--ink-soft)">開源的 AI 助理框架，接 ChatGPT 訂閱不按次計費</text>
+            <text x="456" y="388" font-size="11.5" fill="var(--ink-soft)">24 小時值班、對外顧問窗口</text>
+            <text x="456" y="406" font-size="11.5" fill="var(--ink-soft)">Claude 出狀況時的備援</text>
+          </g>
+        </g>
+
+        <!-- 連接線 3→4 -->
+        <line x1="430" y1="444" x2="430" y2="466" stroke="var(--line)" stroke-width="2"/>
+
+        <!-- 第四層 記憶與資料 -->
+        <g>
+          <rect x="20" y="466" width="820" height="158" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <text x="40" y="492" font-size="13" fill="var(--ink-soft)">第四層　記憶與資料，東西存在哪</text>
+
+          <!-- Obsidian 主腦，放大置中 -->
+          <rect x="300" y="504" width="260" height="70" rx="10" fill="var(--accent)" />
+          <text x="430" y="530" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Obsidian＝主腦</text>
+          <text x="430" y="550" font-size="11" fill="#fff" text-anchor="middle" opacity="0.92">全公司知識、決策、系統說明都在這</text>
+          <text x="430" y="564" font-size="11" fill="#fff" text-anchor="middle" opacity="0.92">兩台電腦即時同步，看到同一個腦</text>
+
+          <g font-size="12" fill="var(--ink)">
+            <rect x="40" y="504" width="220" height="70" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="55" y="530" font-weight="700">Ragic</text>
+            <text x="55" y="548" font-size="10.5" fill="var(--ink-soft)">雲端資料庫</text>
+            <text x="55" y="562" font-size="10.5" fill="var(--ink-soft)">房源、客戶、採購、人事、收款</text>
+
+            <rect x="600" y="504" width="220" height="70" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="615" y="530" font-weight="700">網頁託管</text>
+            <text x="615" y="548" font-size="10.5" fill="var(--ink-soft)">GitHub Pages／Vercel</text>
+            <text x="615" y="562" font-size="10.5" fill="var(--ink-soft)">房客、應徵者填的網頁表單</text>
+
+            <rect x="300" y="588" width="260" height="30" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+            <text x="430" y="608" font-size="11.5" text-anchor="middle">Google Sheet：業績報表、統計數字</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 第一層文字備援表（無 JS／無法讀圖時仍完整） -->
+    <div class="layer">
+      <div class="layer-title"><span class="layer-num">第一層</span><span class="layer-name">入口，訊息從哪進來</span></div>
+      <table class="row-table">
+        <thead><tr><th scope="col">入口</th><th scope="col">誰在用</th><th scope="col">一句話</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Telegram（一個聊天 App）</td><td class="who">瓊安</td><td>瓊安的主控台。跟 AI 員工講話、收所有通知，都在這一個 App 裡。</td></tr>
+          <tr><td class="name">LINE</td><td class="who">同仁、廠商</td><td>同仁丟報價單、回報系統怪怪的，都是丟 LINE 群。</td></tr>
+          <tr><td class="name">網頁表單</td><td class="who">房客、應徵者</td><td>房客簽收款憑單、應徵者填資料，都是手機開一個網頁。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="layer">
+      <div class="layer-title"><span class="layer-num">第二層</span><span class="layer-name">AI 員工，誰接手處理</span></div>
+      <table class="row-table">
+        <thead><tr><th scope="col">AI 員工</th><th scope="col">住在哪個入口</th><th scope="col">它做什麼</th></tr></thead>
+        <tbody>
+          <tr><td class="name">小特助</td><td class="who">Telegram</td><td>瓊安的主力助理。她講一句，它去查資料、改文件、派其他分身做事，做完回報。</td></tr>
+          <tr><td class="name">秘書</td><td class="who">Telegram</td><td>管行程與提醒。聽懂「下週三下午跟王先生看房」，自己寫進行事曆；資訊不夠會反問。</td></tr>
+          <tr><td class="name">系統醫生（Telegram 版）</td><td class="who">Telegram</td><td>24 小時盯著所有系統。發現壞了先自己修，修不好才通知瓊安。</td></tr>
+          <tr><td class="name">系統醫生（LINE 版）</td><td class="who">LINE</td><td>同仁在 LINE 群回報「系統怪怪的」，它先接手診斷。</td></tr>
+          <tr><td class="name">採購請款</td><td class="who">LINE</td><td>同仁拍一張報價單丟 LINE，它讀出品項、金額、廠商，自動建成採購單。</td></tr>
+          <tr><td class="name">查帳助手<span class="tag">不是 AI</span></td><td class="who">Telegram</td><td>瓊安每天查帳的主力。它是純程式，不是 AI：輸入固定、答案固定，不需要 AI 判斷，所以不用 AI。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="layer spotlight">
+      <div class="layer-title"><span class="layer-num">第三層</span><span class="layer-name">大腦，兩顆</span></div>
+      <table class="row-table">
+        <thead><tr><th scope="col">大腦</th><th scope="col">訂閱方式</th><th scope="col">一句話</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Claude Code<br><span class="tg-sub" style="margin:0;">Anthropic 的 AI 工程助理</span></td><td class="who">Anthropic 訂閱，不按次計費</td><td>主力大腦。上面所有 AI 員工，背後都是它。</td></tr>
+          <tr><td class="name">Hermes Agent<br><span class="tg-sub" style="margin:0;">開源的 AI 助理框架，接 ChatGPT</span></td><td class="who">ChatGPT 訂閱，不按次計費</td><td>第二顆大腦。24 小時值班、對外顧問的唯一窗口、Claude 出狀況時的備援。</td></tr>
+        </tbody>
+      </table>
+      <p class="note-inline">Claude Code 這顆大腦旁邊掛四樣東西：<b>工作守則</b>（CLAUDE.md，一份文字檔寫著「你是誰、什麼可以做、什麼要先問」，每次開工先讀）、<b>守衛</b>（hooks，AI 動手之前先過一道機械檢查，例如「要刪東西？先擋下來」，共 30 條）、<b>技能</b>（skills，預先寫好的流程包，例如「寫一篇貼文」「查台灣法規」，共 29 個）、<b>分身</b>（sub-agents，主腦判斷後派出去做事的專門員工，例如寫程式的、測試的、翻筆記的，共 11 個）。兩顆大腦共同的原則：都走訂閱，不按次計費。這是刻意的，按次計費會讓人不敢用，訂閱制才會真的把 AI 當員工用。</p>
+    </div>
+
+    <div class="layer">
+      <div class="layer-title"><span class="layer-num">第四層</span><span class="layer-name">記憶與資料，東西存在哪</span></div>
+      <table class="row-table">
+        <thead><tr><th scope="col">記憶／資料</th><th scope="col">一句話</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Obsidian（筆記軟體）＝主腦</td><td>全公司的知識、決策、系統說明、每天發生的事，全部是筆記，全部在這裡。兩台電腦即時同步，看到的是同一個腦。AI 開工先讀它，做完寫回它。</td></tr>
+          <tr><td class="name">Ragic（雲端資料庫）</td><td>業務資料：房源、客戶、採購單、人事、收款。</td></tr>
+          <tr><td class="name">GitHub Pages／Vercel（網頁託管）</td><td>房客、應徵者、同仁開的那些網頁表單放在這。</td></tr>
+          <tr><td class="name">Google Sheet</td><td>業績報表、統計數字。</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- ======================================================
-       Section 2: Business Grid — 18 套系統分類展示
-       ====================================================== -->
-  <section id="business-grid" class="bg-gray-50">
-    <div class="section-header">
-      <div class="kicker">6 大業務面</div>
-      <h2>Joan 替窩的家蓋了什麼</h2>
-    </div>
-    <div class="grid-3col">
+  <!-- 區 3：兩台機器怎麼合作 -->
+  <section id="machines" aria-labelledby="machines-h">
+    <h2 id="machines-h">兩台機器怎麼合作</h2>
+    <p class="section-lede">整套系統只有兩台電腦。</p>
 
-      <a href="pages/rental.html" class="biz-card">
-        <div class="biz-label">租賃前線</div>
-        <h3>591 + 物件 + 找房地圖</h3>
-        <p>591 資產活化機器人 · 591 廣告管家 · 智慧找房地圖（map.html）· yongce-map · 房東稅務計算機</p>
-        <div class="biz-meta"><strong>5</strong> 系統 · 對外 4 頁</div>
-      </a>
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 0 860 300" role="img" aria-labelledby="machines-title machines-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="machines-title">兩台機器與 Obsidian 同步關係圖</title>
+        <desc id="machines-desc">左邊 Windows 工作機，右邊 Mac Mini，中間 Obsidian 圖示，兩條線都標示「同步」；下方一條虛線標示「加密私網」。</desc>
 
-      <a href="pages/payment.html" class="biz-card">
-        <div class="biz-label">收款 &amp; 合約</div>
-        <h3>線上簽收 · 自動對帳 · LINE 房客綁定</h3>
-        <p>線上收款憑單 · 線上斡旋金 · 銀行收款對帳機器人 · LINE 房客綁定 · 委託案管理 · 報修工單</p>
-        <div class="biz-meta"><strong>6</strong> 系統 · 對外 4 頁</div>
-      </a>
+        <rect x="30" y="40" width="230" height="120" rx="10" fill="var(--card)" stroke="var(--line)"/>
+        <text x="145" y="80" font-size="15" font-weight="700" text-anchor="middle">Windows 工作機</text>
+        <text x="145" y="104" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">瓊安每天坐在前面用的</text>
+        <text x="145" y="120" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">那台。她在這裡跟 AI 對話、</text>
+        <text x="145" y="136" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">看筆記、拍板。</text>
 
-      <a href="pages/hr.html" class="biz-card">
-        <div class="biz-label">HR &amp; 人事</div>
-        <h3>104 自動招募 · 排班 · 點名</h3>
-        <p>104 履歷 polling + AI 自動回覆 · TimeTree 排面試 · 白板式排班系統 · 每日行程點名 · 新員工入職表</p>
-        <div class="biz-meta"><strong>5</strong> 系統 · 對外 2 頁</div>
-      </a>
+        <rect x="600" y="40" width="230" height="120" rx="10" fill="var(--card)" stroke="var(--line)"/>
+        <text x="715" y="80" font-size="15" font-weight="700" text-anchor="middle">Mac Mini</text>
+        <text x="715" y="104" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">放在角落、24 小時不關機</text>
+        <text x="715" y="120" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">的那台。所有 AI 員工、排程、</text>
+        <text x="715" y="136" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">通知都住這裡，瓊安不直接操作。</text>
 
-      <a href="pages/purchase.html" class="biz-card">
-        <div class="biz-label">採購 &amp; 財務</div>
-        <h3>LINE 拍報價單 → 自動建單</h3>
-        <p>採購請款 LINE Bot（GPT-4o-mini OCR + Ragic 寫單）· Claude Code /請款 skill</p>
-        <div class="biz-meta"><strong>2</strong> 系統 · 全自動</div>
-      </a>
+        <rect x="345" y="66" width="170" height="68" rx="10" fill="var(--accent)"/>
+        <text x="430" y="94" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Obsidian</text>
+        <text x="430" y="112" font-size="11" fill="#fff" text-anchor="middle" opacity="0.92">主腦，筆記同步</text>
+        <text x="430" y="126" font-size="11" fill="#fff" text-anchor="middle" opacity="0.92">服務讓兩台一致</text>
 
-      <a href="pages/performance.html" class="biz-card">
-        <div class="biz-label">業績 &amp; 數據</div>
-        <h3>業績自動同步 · 進案量儀表板</h3>
-        <p>業績表 GAS → vault → GitHub Pages staff dashboard · 進案量排行榜 · 全店業績趨勢分析 · 業績獎金結構分析 · 數位轉型簡報</p>
-        <div class="biz-meta"><strong>5</strong> 系統 · 對外 3 頁</div>
-      </a>
+        <line x1="260" y1="100" x2="345" y2="100" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="300" y="92" font-size="11" fill="var(--accent-ink)" text-anchor="middle">同步</text>
+        <line x1="515" y1="100" x2="600" y2="100" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="558" y="92" font-size="11" fill="var(--accent-ink)" text-anchor="middle">同步</text>
 
-      <a href="pages/collab.html" class="biz-card">
-        <div class="biz-label">內部協作</div>
-        <h3>交辦追蹤 · LINE 群組摘要 · 文件中心</h3>
-        <p>交辦追蹤系統 · LINE 訊息匯總 (SEC Bot) · 行動辦公室 · ragic-system-docs · Trello 自動化</p>
-        <div class="biz-meta"><strong>5</strong> 系統 · 對外 2 頁</div>
-      </a>
-
+        <line x1="145" y1="160" x2="145" y2="220" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+        <line x1="145" y1="220" x2="715" y2="220" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+        <line x1="715" y1="160" x2="715" y2="220" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="430" y="244" font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">加密私網，兩台之間走一條只有彼此看得到的加密通道，不經過公網</text>
+      </svg>
     </div>
 
-    <div class="infra-callout">
-      <div class="kicker accent">⚙ 核心 INFRA（單獨深入）</div>
-      <h3>AI 員工 + 規則治理 + 自我修復</h3>
-      <p>5 隻 Bot 集群 · Doctor 自動修復框架 · 13 條 Hook 守衛 · 5 個 Sub-agent · Memory Engine · 規則考古 · n8n 流程引擎</p>
+    <div class="machines">
+      <div class="machine-card">
+        <h3>Windows 工作機</h3>
+        <p>瓊安每天坐在前面用的那台。她在這裡跟 AI 對話、看筆記、拍板。</p>
+      </div>
+      <div class="machine-card">
+        <h3>Mac Mini</h3>
+        <p>放在角落、24 小時不關機的那台。所有 AI 員工、排程、通知都住在這裡，瓊安不直接操作它。</p>
+      </div>
     </div>
+
+    <ul class="link-list">
+      <li>
+        <span class="link-num">1</span>
+        <span class="link-body">
+          <b>Obsidian Sync（筆記同步服務）</b>
+          <span>兩台的筆記永遠一樣。瓊安在 Windows 寫的決定，Mac Mini 上的 AI 員工幾秒後就讀得到；AI 員工半夜寫的報告，瓊安早上開 Windows 就在那裡。</span>
+        </span>
+      </li>
+      <li>
+        <span class="link-num">2</span>
+        <span class="link-body">
+          <b>私網加密連線</b>
+          <span>兩台之間走一條只有它們互相看得到的加密通道，不經過公網。</span>
+        </span>
+      </li>
+    </ul>
   </section>
 
-  <!-- ======================================================
-       Section 3: Ecosystem Map — 系統串接關係圖
-       ====================================================== -->
-  <section id="ecosystem-map">
-    <div class="section-header">
-      <div class="kicker">生態地圖</div>
-      <h2>18 個系統怎麼串起來</h2>
-      <p class="section-sub">三層架構: 訪客介面 → AI 員工處理 → 資料儲存</p>
+  <!-- 區 3-1：Telegram 怎麼設計 -->
+  <section id="telegram" aria-labelledby="telegram-h">
+    <h2 id="telegram-h">Telegram 怎麼設計</h2>
+    <p class="section-lede">很多人以為「做一個 AI 機器人」就是一個聊天視窗。瓊安的做法是：一個 App，三種聊天室。</p>
+
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 0 860 260" role="img" aria-labelledby="tg-title tg-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="tg-title">Telegram 一個 App 三種聊天室示意圖</title>
+        <desc id="tg-desc">手機外框內分三欄：會回話的、只推不回的、一句話入口；底下一條線連到 Mac Mini。</desc>
+
+        <rect x="60" y="20" width="740" height="170" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <text x="430" y="44" font-size="13" fill="var(--ink-soft)" text-anchor="middle">一支手機，一個 Telegram App</text>
+
+        <rect x="80" y="58" width="220" height="108" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="190" y="80" font-size="13" font-weight="700" text-anchor="middle">會回話的</text>
+        <text x="190" y="98" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">你講、它做、它回</text>
+        <text x="190" y="118" font-size="10.5" text-anchor="middle">小特助、秘書、系統醫生</text>
+        <text x="190" y="134" font-size="10.5" text-anchor="middle">查帳助手、Hermes</text>
+        <text x="190" y="150" font-size="10.5" text-anchor="middle">Trello 留言助手</text>
+
+        <rect x="320" y="58" width="220" height="108" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+        <text x="430" y="80" font-size="13" font-weight="700" text-anchor="middle">只推不回的</text>
+        <text x="430" y="98" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">機器主動報告</text>
+        <text x="430" y="118" font-size="10.5" text-anchor="middle">告警、晨間簡報</text>
+        <text x="430" y="134" font-size="10.5" text-anchor="middle">值班回報、人資</text>
+        <text x="430" y="150" font-size="10.5" text-anchor="middle">通知伺服器</text>
+
+        <rect x="560" y="58" width="220" height="108" rx="8" fill="var(--bg-alt)" stroke="var(--line)"/>
+        <text x="670" y="80" font-size="13" font-weight="700" text-anchor="middle">一句話入口</text>
+        <text x="670" y="98" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">賈維斯模式</text>
+        <text x="670" y="118" font-size="10.5" text-anchor="middle">側鍵講一句話</text>
+        <text x="670" y="134" font-size="10.5" text-anchor="middle">系統自動判斷</text>
+        <text x="670" y="150" font-size="10.5" text-anchor="middle">該去哪個聊天室</text>
+
+        <line x1="430" y1="190" x2="430" y2="216" stroke="var(--line)" stroke-width="2"/>
+        <rect x="330" y="216" width="200" height="34" rx="8" fill="var(--accent)"/>
+        <text x="430" y="238" font-size="12.5" fill="#fff" text-anchor="middle">全部住在 Mac Mini</text>
+      </svg>
     </div>
 
-    <div class="ecosys-layer">
-      <div class="layer-label">① 訪客 / 員工進來的介面</div>
-      <div class="grid-5col">
-        <div class="node light"><div class="icon">📱</div><div class="name">Telegram</div><div class="desc">Joan 個人</div></div>
-        <div class="node light"><div class="icon">💬</div><div class="name">LINE 群組</div><div class="desc">業務 / 廠商 / 房客</div></div>
-        <div class="node light"><div class="icon">🌐</div><div class="name">GitHub Pages</div><div class="desc">19 對外頁面</div></div>
-        <div class="node light"><div class="icon">📋</div><div class="name">104 平台</div><div class="desc">招募後台</div></div>
-        <div class="node light"><div class="icon">📅</div><div class="name">TimeTree</div><div class="desc">行事曆</div></div>
+    <div class="tg-groups">
+      <div class="tg-card">
+        <h3>會回話的</h3>
+        <p class="tg-sub">你講、它做、它回</p>
+        <div class="tg-item"><b>小特助</b><span>背後是 Claude。主力助理，什麼都能交辦。</span></div>
+        <div class="tg-item"><b>秘書</b><span>背後是 Claude。行程、提醒，會反問。</span></div>
+        <div class="tg-item"><b>系統醫生</b><span>背後是 Claude。系統壞了先自己修。</span></div>
+        <div class="tg-item"><b>查帳助手</b><span>純程式，不用 AI。每天查帳。</span></div>
+        <div class="tg-item"><b>Hermes</b><span>背後是 ChatGPT。24 小時值班、對外顧問窗口、Claude 備援。</span></div>
+        <div class="tg-item"><b>Trello 留言助手</b><span>背後是 Claude。在工作板留言就等於下指令，它讀留言去做。</span></div>
+      </div>
+      <div class="tg-card">
+        <h3>只推不回的</h3>
+        <p class="tg-sub">機器主動報告，你不用回</p>
+        <div class="tg-item"><b>告警</b><span>任何系統掛了、憑證快過期、機器記憶體吃緊。</span></div>
+        <div class="tg-item"><b>晨間簡報</b><span>每天早上，天氣加新聞。</span></div>
+        <div class="tg-item"><b>值班回報</b><span>該定時回報的任務沒回報，就發警告。這叫「沒回報就當出事」機制。</span></div>
+        <div class="tg-item"><b>人資</b><span>有人投履歷、面試安排。</span></div>
+        <div class="tg-item"><b>通知伺服器</b><span>其他系統要通知瓊安時，統一從這裡發。</span></div>
+      </div>
+      <div class="tg-card">
+        <h3>一句話入口</h3>
+        <p class="tg-sub">賈維斯模式</p>
+        <div class="tg-item"><b>iPhone 側鍵講一句話</b><span>系統自動判斷這句話該去哪。</span></div>
+        <div class="tg-item"><b>只是想法</b><span>丟進收集箱。</span></div>
+        <div class="tg-item"><b>跟時間有關</b><span>給秘書。</span></div>
+        <div class="tg-item"><b>要做事</b><span>給小特助。她不用自己選聊天室。</span></div>
       </div>
     </div>
 
-    <div class="layer-arrow">↓↓↓↓↓</div>
-
-    <div class="ecosys-layer">
-      <div class="layer-label">② AI 員工 + 自動化處理(Mac Mini 24/7)</div>
-      <div class="grid-6col">
-        <div class="node dark"><div class="icon">🤖</div><div class="name">CC</div><div class="desc">對話派工</div></div>
-        <div class="node dark"><div class="icon">🩺</div><div class="name">Doctor</div><div class="desc">自動修</div></div>
-        <div class="node dark"><div class="icon">📋</div><div class="name">SEC</div><div class="desc">訊息匯總</div></div>
-        <div class="node dark"><div class="icon">🚨</div><div class="name">OPS</div><div class="desc">系統 alert</div></div>
-        <div class="node dark"><div class="icon">🛒</div><div class="name">LINE 採購</div><div class="desc">採購單建立</div></div>
-        <div class="node dashed"><div class="icon">⚙</div><div class="name">n8n</div><div class="desc">5 個 workflow</div></div>
-      </div>
-      <div class="grid-4col" style="margin-top:12px">
-        <div class="node dashed"><div class="icon">⏰</div><div class="name">launchd cron</div><div class="desc">排程</div></div>
-        <div class="node dashed"><div class="icon">🎭</div><div class="name">Playwright</div><div class="desc">爬蟲</div></div>
-        <div class="node dashed"><div class="icon">🧠</div><div class="name">Memory Engine</div><div class="desc">語意記憶</div></div>
-        <div class="node dashed"><div class="icon">🛡</div><div class="name">13 Hooks</div><div class="desc">規則守衛</div></div>
-      </div>
-    </div>
-
-    <div class="layer-arrow">↓↓↓↓↓</div>
-
-    <div class="ecosys-layer">
-      <div class="layer-label">③ 資料儲存層</div>
-      <div class="grid-5col">
-        <div class="node light"><div class="icon">📊</div><div class="name">Ragic</div><div class="desc">56 sheet</div></div>
-        <div class="node light"><div class="icon">📚</div><div class="name">Vault</div><div class="desc">671 筆記</div></div>
-        <div class="node light"><div class="icon">📦</div><div class="name">GitHub repo</div><div class="desc">9 個 repo</div></div>
-        <div class="node light"><div class="icon">💾</div><div class="name">SQLite</div><div class="desc">591 / 招募 DB</div></div>
-        <div class="node light"><div class="icon">☁</div><div class="name">Google Sheet</div><div class="desc">業績原始檔</div></div>
-      </div>
-    </div>
-
-    <div class="example-callout">
-      <div class="kicker">白話版</div>
-      <p>業務在 LINE 拍報價單照片(①介面) → <strong>LINE 採購 Bot</strong> AI OCR 解析(②處理) → 寫進 <strong>Ragic 採購表</strong>(③儲存) → 業務收到「採購單已建立」。整段 15 秒、不用人工。<strong>所有 18 系統都是這個三層模式變奏。</strong></p>
-    </div>
+    <ol class="principles">
+      <li><b>全部住在 Mac Mini。</b> Telegram 一個機器人同時只能有一台電腦在收訊息，所以不能兩台都跑，全部集中在 24 小時那台。</li>
+      <li><b>所有 Claude 機器人共用一份訂閱額度。</b> 好處是不用開很多帳號；代價是大家一起用得兇的時候會一起被限速，所以要分「什麼事給哪個」。</li>
+      <li><b>訊息要送到她真的會開的那個聊天室。</b> 「送出了」不等於「她看到了」。通知丟到一個她從不開的群，等於沒通知。</li>
+    </ol>
   </section>
 
-  <!-- ======================================================
-       Section 4: Core Infrastructure — 底層基礎設施說明
-       ====================================================== -->
-  <section id="core-infra" class="core-infra">
-    <div class="infra-section-header">
-      <div class="kicker infra-kicker">⚙ 核心 INFRA</div>
-      <h2 class="infra-title">會自己診斷修復的 AI 員工 + 規則治理</h2>
-      <p class="infra-subtitle">這不是「裝了 5 個 bot 就好」 — 替系統蓋了完整的監測、自修、規則把關、跨 bot 協作機制</p>
-    </div>
+  <!-- 區 4：公司的一天 -->
+  <section id="day" aria-labelledby="day-h">
+    <h2 id="day-h">公司的一天</h2>
+    <p class="section-lede">截至 2026 年 07 月 06 日的時間軸，2026 年 07 月之後的新增在每一項標明。</p>
 
-    <!-- ① 5 隻 AI 員工 · 24/7 值班 -->
-    <div class="infra-block">
-      <div class="infra-block-label">① 5 隻 AI 員工 · 24/7 值班</div>
-      <div class="worker-grid">
-
-        <div class="worker-card" data-worker="CC">
-          <div class="worker-emoji">🤖</div>
-          <div class="worker-name">小特助 CC</div>
-          <div class="worker-role">Channel · Opus</div>
-          <div class="worker-desc">日常對話 / 任務派遣</div>
-          <div class="heartbeat">🟢 41 天 · 8 秒前</div>
-        </div>
-
-        <div class="worker-card" data-worker="Doctor">
-          <div class="worker-emoji">🩺</div>
-          <div class="worker-name">Doctor</div>
-          <div class="worker-role">Diagnosis · Opus</div>
-          <div class="worker-desc">自動診斷修復其他 bot</div>
-          <div class="heartbeat">🟢 41 天 · 5 秒前</div>
-        </div>
-
-        <div class="worker-card" data-worker="SEC">
-          <div class="worker-emoji">📋</div>
-          <div class="worker-name">秘書 SEC</div>
-          <div class="worker-role">Secretary · Sonnet</div>
-          <div class="worker-desc">LINE 訊息匯總 / 排程</div>
-          <div class="heartbeat">🟢 41 天 · 14 秒前</div>
-        </div>
-
-        <div class="worker-card" data-worker="OPS">
-          <div class="worker-emoji">🚨</div>
-          <div class="worker-name">OPS</div>
-          <div class="worker-role">Operations · cron</div>
-          <div class="worker-desc">系統 alert / 週報 / audit 推 Joan</div>
-          <div class="heartbeat">🟢 41 天 · 30 分前</div>
-        </div>
-
-        <div class="worker-card" data-worker="LINE 採購">
-          <div class="worker-emoji">🛒</div>
-          <div class="worker-name">LINE 採購</div>
-          <div class="worker-role">Purchase · Sonnet</div>
-          <div class="worker-desc">採購單自動建</div>
-          <div class="heartbeat">🟢 41 天 · 6 秒前</div>
-        </div>
-
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">早上 9 點</div>
+        <div class="tl-text">LINE 群機器人自動點名各店今日行程，不用人工催。<span class="note-new">（Telegram 查帳助手也在早上開始服務，2026-07-29 上線）</span></div>
       </div>
-      <div class="worker-note">注：簡家財務 bot 為私人事業，不在窩的家 Showcase 範圍</div>
-    </div>
-
-    <!-- ② Doctor 自動修流程 · 4 層保險 -->
-    <div class="infra-block">
-      <div class="infra-block-label">② Doctor 自動修流程 · 4 層保險</div>
-      <div class="doctor-flow">
-        <div class="doctor-flow-steps">
-
-          <div class="flow-step">
-            <div class="flow-icon">💀</div>
-            <div class="flow-name">Bot 死掉</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">⚙</div>
-            <div class="flow-name">L1 自己重啟</div>
-            <div class="flow-time">&lt; 1 秒</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">👮</div>
-            <div class="flow-name">L2 Mac 保母</div>
-            <div class="flow-time">20-30 秒</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">🩺</div>
-            <div class="flow-name">L3 Doctor 修</div>
-            <div class="flow-time">1-3 分</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">🚨</div>
-            <div class="flow-name">L4 OPS 通知</div>
-            <div class="flow-time">10-15 分</div>
-          </div>
-
-        </div>
-
-        <div class="doctor-callout">
-          <div class="callout-label">白話版</div>
-          Bot 出狀況時系統有 <strong>4 層保險</strong>：
-          <strong>L1</strong> 程式自己有迴圈、掛了 1 秒重來；
-          <strong>L2</strong> Mac 內建保母 launchd 20-30 秒叫醒整個程式；
-          <strong>L3</strong> 還是不行 → Doctor 自己 SSH 進 Mac Mini 跑診斷、自動修；
-          <strong>L4</strong> 連 Doctor 也搞不定 → <strong class="accent-text">OPS</strong> 推 Telegram 通知 Joan 親自上場。
-          <strong class="accent-text">過去 41 天 L1+L2+L3 自動修了 N 次，Joan 真上場只 X 次。</strong>
-        </div>
-
-        <div class="expand-hint" data-toggle="doctor-detail">[ 展開技術版完整流程圖 ▼ ]</div>
-        <div id="doctor-detail" class="expand-content" hidden>
-          <h4 style="color:white; font-size:14px; margin-bottom:16px;">技術版細節</h4>
-          <ul style="color:#d0d0d0; font-size:13px; line-height:1.8; padding-left:20px;">
-            <li><strong>L1 程式自我重啟</strong>：每隻 Bot run-session.sh while-loop，claude exit/error → 自動 respawn（&lt; 1 秒）</li>
-            <li><strong>L2 launchd KeepAlive</strong>：~/Library/LaunchAgents/com.claude.&lt;bot&gt;.plist + supervisor wrapper，bash 死 20-30 秒被叫醒</li>
-            <li><strong>L3 Doctor 自動修復框架</strong>：HTTP /inject endpoint → Doctor Agent SSH 進 Mac Mini → 跑診斷 SOP → 嘗試自修（重啟服務 / 更新 token / 清 cache）</li>
-            <li><strong>L4 OPS 推送</strong>：Doctor 修不好 → OPS cron 偵測 → Telegram 推 Joan「請親自處理 + SOP 連結」</li>
-          </ul>
-          <p style="color:#999; font-size:12px; margin-top:16px;">技術筆記：[[Doctor 自動修復框架]]、[[Claude_Bot集群架構]]、[[launchd_KeepAlive_踩坑筆記]]</p>
-        </div>
+      <div class="tl-item">
+        <div class="tl-time">上午</div>
+        <div class="tl-text">104 有求職者來信，AI 已經分好類、擬好回覆、排好面試時間，人資只需按「核准」。<span class="note-new">（LINE WORKS 採購流程 2026-09-04 上線，也在上午同時運作）</span></div>
       </div>
-    </div>
-
-    <!-- ③ Hook 守衛 · 過去 7 天觸發實況 -->
-    <div class="infra-block">
-      <div class="infra-block-label">③ Hook 守衛 · 過去 7 天觸發實況</div>
-      <div class="hook-section">
-
-        <div class="hook-section-top">
-          <p class="hook-desc">每個 AI 員工動手前/後過 13 條規則檢查 — 防犯重複錯、防 token 浪費、強制查 vault 不憑記憶。</p>
-          <div class="hook-count-box" id="hook-summary">
-            <div class="hook-count-num">13</div>
-            <div class="hook-count-label">註冊</div>
-            <div class="hook-count-sub">過去 7 天觸發 <strong class="success-text">N</strong> 次</div>
-          </div>
-        </div>
-
-        <div class="hook-list">
-          <div class="hook-row">
-            <span class="hook-name">📍 pitfall-reflex · 踩坑前查表</span>
-            <span class="hook-hits success-text">122 次</span>
-            <span class="hook-level">高活躍</span>
-          </div>
-          <div class="hook-row">
-            <span class="hook-name">🐒 monkey-detector · 反 AI 退化</span>
-            <span class="hook-hits success-text">N 次</span>
-            <span class="hook-level">活躍</span>
-          </div>
-          <div class="hook-row">
-            <span class="hook-name">🔍 dispatch-vault-explorer · 強制派 sub-agent</span>
-            <span class="hook-hits success-text">N 次</span>
-            <span class="hook-level">活躍</span>
-          </div>
-          <div class="hook-row">
-            <span class="hook-name">🛑 vault-ssh-block · 攔 SSH 進 vault</span>
-            <span class="hook-hits warning-text">N 次</span>
-            <span class="hook-level">中</span>
-          </div>
-          <div class="hook-row hook-row-dim">
-            <span class="hook-name">🔒 credential-detector · 偵測貼入 secret</span>
-            <span class="hook-hits">0 次</span>
-            <span class="hook-level">備用</span>
-          </div>
-        </div>
-
-        <div class="hook-footer">
-          <span>顯示 5/13，展開看全部</span>
-          <span class="expand-hint">[ 展開全部 13 條矩陣 ▼ ]</span>
-        </div>
-
-        <div class="hook-warning">
-          <strong class="warning-label">⚠ 誠實揭露</strong>
-          有些 hook（譬如 credential-detector）長期 0 次觸發 — 不是壞了，是「備用安全網」（沒人貼 secret 才不觸發）。Phase 2 會做 hook 活躍度 audit：活躍 vs 備用 vs 失效三類，失效的 retire。
-        </div>
-
+      <div class="tl-item">
+        <div class="tl-time">白天</div>
+        <div class="tl-text">業務在客戶面前用手機開定金單、收款單，客戶當場線上簽名，憑單自動歸檔。同仁在 LINE 群回報系統怪怪的，系統醫生先接手診斷。</div>
       </div>
-    </div>
-
-    <!-- ④ 真實運作中 · 過去 24h 事件流（脫敏） -->
-    <div class="infra-block infra-block-last">
-      <div class="infra-block-label">④ 真實運作中 · 過去 24h 事件流（脫敏）</div>
-      <div class="heartbeat-section">
-
-        <div class="heartbeat-status-bar">
-          <span><span class="dot dot-green"></span>所有員工在線</span>
-          <span>·</span>
-          <span>n8n 工作流 ✓</span>
-          <span>·</span>
-          <span>對外服務 19/19 ✓</span>
-          <span>·</span>
-          <span class="muted-text">最後同步 14 秒前</span>
-        </div>
-
-        <div class="event-list" id="events-feed">
-          <!-- JS will populate from snapshot.json; fallback static rows shown until fetch -->
-          <div class="event-row">
-            <span class="event-time success-text">12 分鐘前</span>
-            <span class="event-source">採購</span>
-            <span class="event-desc">新採購單建立成功</span>
-          </div>
-          <div class="event-row">
-            <span class="event-time success-text">38 分鐘前</span>
-            <span class="event-source">招募</span>
-            <span class="event-desc">104 新應徵自動分類 · 1 件排面試 / 2 件待 Joan</span>
-          </div>
-          <div class="event-row">
-            <span class="event-time warning-text">2 小時前</span>
-            <span class="event-source">Doctor</span>
-            <span class="event-desc">n8n workflow 一條卡住 → 自動重啟成功</span>
-          </div>
-          <div class="event-row event-row-last">
-            <span class="event-time success-text">5 小時前</span>
-            <span class="event-source">業績</span>
-            <span class="event-desc">每日業績表自動更新 GitHub Pages dashboard</span>
-          </div>
-        </div>
-
+      <div class="tl-item">
+        <div class="tl-time">轉帳進來</div>
+        <div class="tl-text">LINE 丟一張轉帳截圖，系統自動對帳銷單。</div>
       </div>
-    </div>
-
-  </section>
-
-  <!-- ======================================================
-       Section 5: Timeline + Footer — 時間軸與頁尾
-       ====================================================== -->
-  <section id="timeline-footer">
-    <div class="timeline-wrap">
-      <div class="section-header">
-        <div class="kicker">時間軸</div>
-        <h2>從一支 CLI 安裝<br/>到 18 個系統 production</h2>
-        <p class="section-sub">2026-03-05 → 2026-05-11 · 67 天</p>
+      <div class="tl-item">
+        <div class="tl-time">會議散會</div>
+        <div class="tl-text">錄音丟進去就變成會議紀錄，每週自動彙整成週報。<span class="note-new">（改為手動觸發：錄完會議要主動送出，不再是全自動）</span></div>
       </div>
-
-      <div class="timeline-track">
-        <div class="timeline-line"></div>
-        <div class="timeline-nodes">
-          <div class="timeline-node">
-            <div class="timeline-date">03-05</div>
-            <div class="timeline-dot start"></div>
-            <div class="timeline-title">起點</div>
-            <div class="timeline-desc">安裝 Claude Code · vault 建構</div>
-          </div>
-          <div class="timeline-node">
-            <div class="timeline-date">03-29</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-title">骨架成形</div>
-            <div class="timeline-desc">Bot 集群 / 採購 Agent 雛形</div>
-          </div>
-          <div class="timeline-node">
-            <div class="timeline-date">04-15</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-title">採購請款 production</div>
-            <div class="timeline-desc">LINE 拍報價單 → Ragic 自動建單</div>
-          </div>
-          <div class="timeline-node">
-            <div class="timeline-date">04-22</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-title">n8n 原生遷移</div>
-            <div class="timeline-desc">釋放 8 GB RAM · 5 個 workflow 線上</div>
-          </div>
-          <div class="timeline-node">
-            <div class="timeline-date">04-28</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-title">OAuth 長效 token</div>
-            <div class="timeline-desc">5 隻 bot 訂閱模式 · 一年有效</div>
-          </div>
-          <div class="timeline-node">
-            <div class="timeline-date">05-03</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-title">業績自動同步 + 收款憑單</div>
-            <div class="timeline-desc">老闆看到第一張即時 dashboard</div>
-          </div>
-          <div class="timeline-node">
-            <div class="timeline-date">05-11</div>
-            <div class="timeline-dot today"></div>
-            <div class="timeline-title">今天</div>
-            <div class="timeline-desc">18 系統 · 19 對外頁 · 5 員工值班</div>
-          </div>
-        </div>
+      <div class="tl-item">
+        <div class="tl-time">傍晚</div>
+        <div class="tl-text">全店進案量即時排行、業績數字自動進報表。</div>
       </div>
-
-      <div class="next-callout">
-        <div class="kicker accent">下一個 2 個月</div>
-        <h3>繼續長</h3>
-        <p>租客進線管家、HR 自動回覆 Agent 上 production、Plaud 會議轉錄 ship、Trello 自動化整合 — 還在 pipeline 內。<br/>想合作 / 對哪部分想深聊 → 找 Joan 聊聊。</p>
+      <div class="tl-item">
+        <div class="tl-time">半夜</div>
+        <div class="tl-text">591 廣告後台自動巡檢、全系統自我健檢，有狀況直接通報手機。Hermes 在這個時段負責值班，Claude 若出狀況由它接手。<span class="note-new">（Hermes 值班 2026-08-02 上線）</span></div>
       </div>
-
-      <div class="footer">
-        <div>窩的家集團 × Joan</div>
-        <div>最後更新 <span id="last-update">--</span> · 每小時自動同步 · 內部 monitoring 走 Telegram Bot</div>
+      <div class="tl-item">
+        <div class="tl-time">隨時</div>
+        <div class="tl-text">瓊安在手機按側鍵講一句話，系統自動判斷該給收集箱、秘書還是小特助。<span class="note-new">（賈維斯一句話入口，2026-08-02 上線）</span></div>
       </div>
     </div>
   </section>
 
-  <script src="assets/app.js" defer></script>
+  <!-- 區 5：數字卡 -->
+  <section id="numbers" aria-labelledby="numbers-h">
+    <h2 id="numbers-h">數字</h2>
+    <p class="section-lede">每張卡都標了來源與日期。沒有來源的數字，這頁不寫。</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-name">AI 員工</div>
+        <div class="stat-src">2026-09-17 實測。小特助、秘書、系統醫生（Telegram）、系統醫生（LINE）、採購請款、Hermes、Trello 留言助手。查帳助手不算在內，因為它是純程式。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11</div>
+        <div class="stat-name">分身</div>
+        <div class="stat-src">2026-09-17 實測。主腦判斷後派出去做專門事的員工，例如寫程式的、測試的、翻筆記的。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30</div>
+        <div class="stat-name">守衛</div>
+        <div class="stat-src">2026-09-17 實測。AI 動手之前先過的機械檢查規則。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">29</div>
+        <div class="stat-name">技能</div>
+        <div class="stat-src">2026-09-17 實測。預先寫好的專業流程包，需要時載入使用。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2,985</div>
+        <div class="stat-name">筆記</div>
+        <div class="stat-src">2026-09-17 實測。Obsidian 主腦裡累積的全部筆記數。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11</div>
+        <div class="stat-name">自動流程</div>
+        <div class="stat-src">2026-08-08 實測。背景排程自動執行的工作流程數量。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="uptime-days">196＋</div>
+        <div class="stat-name">上線天數</div>
+        <div class="stat-src" id="uptime-src">自 2026-03-05 起算，截至 2026-09-17 計 196 天。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 區 6：名詞白話表 -->
+  <section id="glossary" aria-labelledby="glossary-h">
+    <h2 id="glossary-h">名詞白話表</h2>
+    <p class="section-lede">這一頁盡量不用術語，但有幾個英文名詞繞不開，這裡一次講白話。</p>
+
+    <table class="glossary">
+      <thead><tr><th scope="col">名詞</th><th scope="col">白話</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Harness</td><td>Claude 大腦的工作台，統一管權限、記憶、上下文與分身調度。</td></tr>
+        <tr><td class="term">MCP Servers</td><td>Claude 對外接工具的標準插槽，像 USB。接什麼工具隨專案換。</td></tr>
+        <tr><td class="term">Sub-agents（分身）</td><td>Claude 的分身員工，主腦判斷後派專業分身出手。</td></tr>
+        <tr><td class="term">Hooks（守衛）</td><td>攔截器，Claude 動手前先擋一道規則檢查。</td></tr>
+        <tr><td class="term">CLAUDE.md（工作守則）</td><td>Claude 的工作守則，每次開工先讀。</td></tr>
+        <tr><td class="term">Skills（技能）</td><td>預寫的專業流程包，需要時動態載入。</td></tr>
+        <tr><td class="term">Permission（權限）</td><td>哪些動作要先問、哪些可以自動做。</td></tr>
+        <tr><td class="term">長期記憶</td><td>Claude 每次對話都會忘，所以長期記憶不放在 AI 裡，放在 Obsidian 筆記裡。AI 開工先讀筆記，做完寫回筆記。</td></tr>
+        <tr><td class="term">Obsidian Sync</td><td>筆記同步服務，讓兩台電腦的筆記永遠一樣。</td></tr>
+        <tr><td class="term">Vercel</td><td>網頁託管服務，公司給房客、同仁開的網頁表單放在這裡。</td></tr>
+        <tr><td class="term">Hermes Agent</td><td>開源的 AI 助理框架，接 ChatGPT 帳號，當第二顆大腦與備援。</td></tr>
+        <tr><td class="term">賈維斯模式</td><td>iPhone 按側鍵講一句話，系統自動分到收集箱、秘書或小特助。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本頁為 2026 年 09 月 17 日快照，非即時狀態。三個月後數字會過期，要更新請重新統計。</p>
+    <p>這頁不是產品官網，也不是即時儀表板，是一份給非技術朋友看的系統地圖。</p>
+    <p class="sig">瓊安　窩的家</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var el = document.getElementById('uptime-days');
+    var srcEl = document.getElementById('uptime-src');
+    if (!el || !srcEl) { return; }
+    try {
+      var start = new Date(2026, 2, 5); // 2026-03-05，月份從 0 起算
+      var now = new Date();
+      var diffMs = now.getTime() - start.getTime();
+      var days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      if (days > 0 && days < 100000) {
+        el.textContent = days.toLocaleString('zh-Hant-TW') + '＋';
+        srcEl.textContent = '自 2026-03-05 起算，今天即時計算為 ' + days.toLocaleString('zh-Hant-TW') + ' 天。';
+      }
+    } catch (e) {
+      /* 算不出來就維持頁面上寫死的快照值，不覆蓋 */
+    }
+  })();
+</script>
+
 </body>
 </html>
