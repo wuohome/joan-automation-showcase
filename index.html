@@ -864,10 +864,11 @@
     var srcEl = document.getElementById('uptime-src');
     if (!el || !srcEl) { return; }
     try {
-      var start = new Date(2026, 2, 5); // 2026-03-05，月份從 0 起算
+      // 只比「日曆日」，用 UTC 換算，避開夏令時間地區少算一天
+      var start = Date.UTC(2026, 2, 5); // 2026-03-05，月份從 0 起算
       var now = new Date();
-      var diffMs = now.getTime() - start.getTime();
-      var days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((today - start) / (1000 * 60 * 60 * 24));
       if (days > 0 && days < 100000) {
         el.textContent = days.toLocaleString('zh-Hant-TW') + '＋';
         srcEl.textContent = '自 2026-03-05 起算，今天即時計算為 ' + days.toLocaleString('zh-Hant-TW') + ' 天。';
