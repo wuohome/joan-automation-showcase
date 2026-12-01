@@ -59,11 +59,11 @@ test('頁面寫死的快照值與起算日一致（關掉 JavaScript 時看到�
 
 test('script 的起算日與頁面寫的起算日一致', () => {
   const s = extractScript();
-  const m = s.match(/new Date\((\d{4}),\s*(\d+),\s*(\d+)\)/);
+  const m = s.match(/(?:new Date|Date\.UTC)\((\d{4}),\s*(\d+),\s*(\d+)\)/);
   assert.ok(m);
   const iso = `${m[1]}-${String(+m[2] + 1).padStart(2, '0')}-${String(+m[3]).padStart(2, '0')}`;
   assert.ok(staticText('uptime-src').includes(iso), `script 起算日 ${iso} 與頁面文字不一致`);
-  assert.ok(s.includes(`自 ${iso} 起算`), 'script 內輸出文字的起算日與 new Date 不一致');
+  assert.ok(s.includes(`自 ${iso} 起算`), 'script 內輸出文字的起算日與程式起算日不一致');
 });
 
 test('2026-09-17 當天即時計算出 196 天，與快照相同', () => {
@@ -97,10 +97,9 @@ test('頁面元素不見時不會拋錯', () => {
   assert.doesNotThrow(() => vm.runInNewContext(extractScript(), ctx));
 });
 
-// 訪客在有夏令時間的時區（例如美東），起算日到今天之間少了 1 小時，
-// Math.floor 會在每天 00:00~01:00 少算一天。台灣沒有夏令時間不受影響。
-// 這是已知小瑕疵，依任務規則只記錄不修，故標成 todo（不讓測試失敗）。
-test('夏令時間時區午夜後一小時內天數正確', { todo: '已知瑕疵：美東等夏令時區每天 00:00~01:00 少算一天' }, () => {
+// 訪客在有夏令時間的時區（例如美東），起算日到今天之間少了 1 小時；
+// 舊寫法用毫秒差 Math.floor 會在每天 00:00~01:00 少算一天，現改成只比日曆日。
+test('夏令時間時區午夜後一小時內天數正確', () => {
   const code = `
     import vm from 'node:vm';
     import { readFileSync } from 'node:fs';
