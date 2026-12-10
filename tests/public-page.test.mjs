@@ -72,3 +72,20 @@ test('首頁基本中繼資料：語系、字元編碼、手機版 viewport', ()
   assert.match(index, /<meta charset="UTF-8">/i);
   assert.match(index, /<meta name="viewport"[^>]*width=device-width/);
 });
+
+test('快照日期全頁一致：首屏、數字卡、頁尾、上線天數寫的是同一天', () => {
+  const badge = index.match(/本頁數字截至 (\d{4}-\d{2}-\d{2}) 實測/);
+  assert.ok(badge, '首屏找不到「本頁數字截至 YYYY-MM-DD 實測」');
+  const asof = badge[1];
+  const cards = [...index.matchAll(/<div class="stat-src">(\d{4}-\d{2}-\d{2}) 實測/g)].map((m) => m[1]);
+  assert.ok(cards.length >= 5, '數字卡的實測日期太少，格式可能變了');
+  for (const d of cards) assert.equal(d, asof, `有數字卡寫 ${d} 實測，跟首屏 ${asof} 不同`);
+  const [y, mo, d] = asof.split('-');
+  assert.ok(index.includes(`本頁為 ${y} 年 ${mo} 月 ${d} 日快照`), '頁尾快照日期跟首屏不同');
+  assert.ok(index.includes(`截至 ${asof} 計`), '上線天數的截止日跟首屏不同');
+});
+
+test('已停用的 Hermes（2026-10-16 停用）不再當成現役大腦出現', () => {
+  assert.doesNotMatch(index, /Hermes/i);
+  assert.doesNotMatch(index, /兩顆/);
+});
