@@ -1,0 +1,53 @@
+# 發布到 GitHub Pages：先跑測試，全過才發布。
+# 測試沒過 → 不發布，公開頁維持上一版（不會壞掉，只是暫停更新）。
+#
+# 啟用前提：repo 設定 → Pages → Source 要切成「GitHub Actions」，
+#           且 repo 變數 PAGES_VIA_ACTIONS 設為 true（沒設時只跑測試、不發布）。
+# 退回方法：把 Pages → Source 切回「Deploy from a branch」（main / root），
+#           就回到原本「推上 main 立刻公開」的做法，這個檔案留著也不影響。
+name: 測試後發布 Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: 發布前測試
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 跑測試（零外部連線、不夾帶個資、上線天數、快照日期一致）
+        run: node --test
+
+  deploy:
+    name: 發布
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_VIA_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
