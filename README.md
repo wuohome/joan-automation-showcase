@@ -18,6 +18,6 @@
 - 技能：主力筆電 `~/.claude/skills/` 底下有 `SKILL.md` 的資料夾數 → 75
 - 筆記：照 `~/Projects/vault_check.py` 的 `all_md_files()` 規則（排除隱藏資料夾與 node_modules）數 vault 的 `.md` → Mac Mini 4,789，主力筆電 4,788
 - 自動流程：Mac Mini n8n 資料庫唯讀查 `workflow_entity` 中 `active=1` 的筆數 → 10
-- AI 員工：原 7 個扣掉 2026-10-16 停用的 Hermes → 6
+- AI 員工：原 7 個扣掉 2026-10-16 停用的 Hermes、2026-10-01 起停用的 LINE 版系統醫生（plist 已改 .disabled，2026-12-11 查無程序與排程）→ 5
 
 **發布**：`.github/workflows/pages.yml` 先跑 `node --test`，全過才發布。需把 repo 的 Pages 來源切成「GitHub Actions」，並在 repo 設定 → Variables 新增 `PAGES_VIA_ACTIONS` = `true`，發布步驟才會啟用（沒設定時只跑測試、不發布，也不會出紅燈，公開頁仍由原本的「推上 main 即發布」更新）；退回方法是切回「Deploy from a branch（main / root）」。
